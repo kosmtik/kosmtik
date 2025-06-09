@@ -12,7 +12,7 @@ class Carto {
                 validation_data: { fonts: this.project.mapnik.fonts() },
                 returnErrors: true,
                 effects: [],
-                lang: "[default_language]"
+                lang: '[default_language]'
             },
             options = {
                 mapnik_version: this.project.mml.mapnik_version || this.project.config.parsed_opts.mapnik_version

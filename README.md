@@ -38,16 +38,18 @@ Clone this repository and install with `npm`:
 
 ```
 git clone https://github.com/kosmtik/kosmtik.git
-npm install -g
+cd kosmtik
+npm install # install dependencies
+npm install -g # create system wide 'kosmtik' exec
 ```
 
-This might need root/Administrator rights. If you cannot install globally
-you can also install in a local Node environment with
+The last command (`npm install -g`) might need root/Administrator rights. If you cannot install
+globally, you can run kosmtik with this command from the root of the repository (you still need
+to install the npm dependencies)
 
-    npm install
-
-This will create a `node_modules/kosmtik` folder. You then have to replace all occurences of `kosmtik`
-below with `node node_modules/kosmtik/index.js`.
+```
+node ./index.js
+````
 
 ### Install package:
 

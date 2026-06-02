@@ -76,12 +76,16 @@ class ProjectServer {
             scale = yels[1] ? parseInt(yels[1], 10) : 1,
             mapScale = scale * (this.project.mml.scale || 1),
             size = this.project.tileSize() * scale,  // retina?
+            // The map pool is already created with this buffer; pass it to the
+            // tile too so the raster render uses it (Mapnik ignores the Map's
+            // bufferSize property when rendering to an image).
+            buffer = this.project.bufferSize(),
             mapPool = scale === 2 ? this.retinaPool : this.mapPool;
         mapPool.acquire(function (err, map) {
             var release = function () {mapPool.release(map);};
             if (err) return self.raise(err.message, res);
             var tileClass = self.project.mml.source ? VectorBasedTile : self.project.metatile() === 1 ? Tile : MetatileBasedTile;
-            var tile = new tileClass(z, x, y, {size: size, metatile: self.project.metatile(), mapScale: mapScale});
+            var tile = new tileClass(z, x, y, {size: size, metatile: self.project.metatile(), mapScale: mapScale, buffer_size: buffer});
             return tile.render(self.project, map, function (err, im) {
                 if (err) return self.raise(err.message, res, release);
                 im.encode('png', (function (err, buffer) {

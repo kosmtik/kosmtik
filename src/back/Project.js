@@ -61,7 +61,7 @@ class Project extends ConfigEmitter {
         options = options || {};
         this.render();
         this.config.log('Loading map…');
-        if (!options.bufferSize) options.bufferSize = this.mml.bufferSize || 256;
+        if (!options.bufferSize) options.bufferSize = this.bufferSize();
         if(!options.size) options.size = this.metatileSize() * (options.scale || 1);
         this.mapPool = this.mapnikPool.fromString(this.xml, options, {base: this.root});
         this.config.log('Map ready');
@@ -94,6 +94,18 @@ class Project extends ConfigEmitter {
 
     tileSize() {
         return 256;
+    };
+
+    bufferSize() {
+        // --buffer-size on the CLI overrides the mml setting. parseInt so a
+        // string arg ("0") works, and so an explicit 0 (no buffer) is honoured
+        // rather than falling through as falsy.
+        var cli = this.config.parsed_opts.buffer_size;
+        if (cli !== undefined && cli !== null && cli !== '') {
+            var n = parseInt(cli, 10);
+            if (!isNaN(n)) return n;
+        }
+        return this.mml.bufferSize || 256;
     };
 
     metatileSize() {
